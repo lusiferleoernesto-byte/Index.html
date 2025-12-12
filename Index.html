@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub - Tu Tienda de Videojuegos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary: #FF3E80;
+            --secondary: #2A2F3D;
+            --accent: #00D4FF;
+            --dark: #1A1E29;
+            --light: #F8F9FA;
+            --success: #28A745;
+            --warning: #FFC107;
+            --text: #333333;
+            --text-light: #6C757D;
+        }
+        
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text);
+            background-color: #f5f7fa;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #ff2a6d;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 62, 128, 0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* ===== HEADER ===== */
+        .main-header {
+            background: var(--dark);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-top {
+            background: var(--secondary);
+            padding: 10px 0;
+            font-size: 0.9rem;
+        }
+        
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .header-info div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .header-info i {
+            color: var(--accent);
+        }
+        
+        .header-main {
+            padding: 20px 0;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+        
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .main-nav a:hover {
+            color: var(--accent);
+        }
+        
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 30, 41, 0.9), rgba(42, 47, 61, 0.9)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* ===== FEATURED GAMES ===== */
+        .games-filter {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .game-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .game-img {
+            height: 200px;
+            background: linear-gradient(45deg, #3a7bd5, #00d2ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+        
+        .game-info {
+            padding: 25px;
+        }
+        
+        .game-platforms {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .platform-tag {
+            padding: 4px 12px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .game-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .game-info p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .game-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        /* ===== OFFERS ===== */
+        .offers {
+            background: var(--light);
+        }
+        
+        .offer-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .offer-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        
+        .offer-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .offer-tag {
+            display: inline-block;
+            background: var(--warning);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            text-align: center;
+            padding: 40px 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        /* ===== FOOTER ===== */
+        .main-footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-logo h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h4, .footer-contact h4 {
+            color: var(--accent);
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-info i {
+            color: var(--accent);
+        }
+        
+        .store-status {
+            margin-top: 20px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        
+        .open {
+            background: rgba(40, 167, 69, 0.2);
+            color: #4ade80;
+            border: 1px solid #4ade80;
+        }
+        
+        .closed {
+            background: rgba(220, 53, 69, 0.2);
+            color: #f87171;
+            border: 1px solid #f87171;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .main-nav ul {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .main-nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                text-align: center;
+            }
+            
+            .header-info {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-info">
+                    <div>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Calle Principal 456, Local 8</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-phone"></i>
+                        <span>555-1234</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-clock"></i>
+                        <span>Lun-Sáb: 10:00 - 20:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-main">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>GameHub</h1>
+                            <p>Tu tienda de videojuegos</p>
+                        </div>
+                    </div>
+                    
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="#inicio">Inicio</a></li>
+                            <li><a href="#juegos">Juegos</a></li>
+                            <li><a href="#ofertas">Ofertas</a></li>
+                            <li><a href="#servicios">Servicios</a></li>
+                            <li><a href="#contacto">Contacto</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Los Mejores Juegos al Mejor Precio</h2>
+                <p>Descubre una amplia selección de videojuegos para todas las plataformas. Nuevos lanzamientos, clásicos atemporales y las mejores ofertas en un solo lugar.</p>
+                <div class="hero-buttons">
+                    <a href="#juegos" class="btn">Ver Catálogo</a>
+                    <a href="#ofertas" class="btn btn-outline">Ver Ofertas</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED GAMES -->
+    <section class="section-padding" id="juegos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Juegos Destacados</h2>
+            </div>
+            
+            <div class="games-filter">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="ps5">PS5</button>
+                <button class="filter-btn" data-filter="xbox">XBOX</button>
+                <button class="filter-btn" data-filter="switch">Switch</button>
+                <button class="filter-btn" data-filter="pc">PC</button>
+            </div>
+            
+            <div class="games-grid">
+                <!-- Juego 1 -->
+                <div class="game-card" data-category="ps5">
+                    <div class="game-img" style="background: linear-gradient(45deg, #0066cc, #00ccff);">
+                        <i class="fab fa-playstation"></i>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-platforms">
+                            <span class="platform-tag">PS5</span>
+                        </div>
+                        <h3>Spider-Man 2</h3>
+                        <p>La nueva aventura de Marvel con gráficos espectaculares y jugabilidad mejorada.</p>
+                        <div class="game-price">
+                            <span class="price">$69.99</span>
+                            <button class="btn">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Juego 2 -->
+                <div class="game-card" data-category="switch">
+                    <div class="game-img" style="background: linear-gradient(45deg, #e60012, #ff4d4d);">
+                        <i class="fab fa-nintendo-switch"></i>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-platforms">
+                            <span class="platform-tag">Switch</span>
+                        </div>
+                        <h3>Super Mario Bros. Wonder</h3>
+                        <p>Una nueva aventura del fontanero más famoso del mundo con mecánicas innovadoras.</p>
+                        <div class="game-price">
+                            <span class="price">$59.99</span>
+                            <button class="btn">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Juego 3 -->
+                <div class="game-card" data-category="xbox">
+                    <div class="game-img" style="background: linear-gradient(45deg, #107c10, #2db52d);">
+                        <i class="fab fa-xbox"></i>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-platforms">
+                            <span class="platform-tag">XBOX</span>
+                        </div>
+                        <h3>Starfield</h3>
+                        <p>Explora la galaxia en este RPG de ciencia ficción con mundos abiertos y cientos de horas de juego.</p>
+                        <div class="game-price">
+                            <span class="price">$69.99</span>
+                            <button class="btn">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Juego 4 -->
+                <div class="game-card" data-category="pc">
+                    <div class="game-img" style="background: linear-gradient(45deg, #654ea3, #da98b4);">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-platforms">
+                            <span class="platform-tag">PC</span>
+                        </div>
+                        <h3>Baldur's Gate 3</h3>
+                        <p>RPG épico nominado a juego del año con narrativa profunda y combate táctico.</p>
+                        <div class="game-price">
+                            <span class="price">$59.99</span>
+                            <button class="btn">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFERS -->
+    <section class="section-padding offers" id="ofertas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ofertas Especiales</h2>
+            </div>
+            
+            <div class="offer-cards">
+                <div class="offer-card">
+                    <div class="offer-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <span class="offer-tag">2x1</span>
+                    <h3>Juegos Usados</h3>
+                    <p>Lleva 2 juegos usados y paga solo el de mayor valor. Gran selección de títulos.</p>
+                    <p class="price" style="margin-top: 15px;">¡Ahorra hasta 50%!</p>
+                </div>
+                
+                <div class="offer-card">
+                    <div class="offer-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <span class="offer-tag">PACK</span>
+                    <h3>Nintendo Switch OLED</h3>
+                    <p>Consola + Mario Kart 8 Deluxe + Funda protectora + 12 meses de garantía.</p>
+                    <p class="price" style="margin-top: 15px;">$449.99</p>
+                </div>
+                
+                <div class="offer-card">
+                    <div class="offer-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <span class="offer-tag">ECONÓMICO</span>
+                    <h3>Juegos bajo $30</h3>
+                    <p>Amplia selección de juegos populares a precios increíbles. Perfecto para coleccionistas.</p>
+                    <p class="price" style="margin-top: 15px;">Desde $14.99</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section-padding" id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Compra y Venta</h3>
+                    <p>Compramos tus juegos usados al mejor precio. Trueques y crédito en tienda.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Reservas</h3>
+                    <p>Reserva lanzamientos con anticipación. Garantizamos tu copia el día de estreno.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Reparaciones</h3>
+                    <p>Reparación de consolas, mandos y equipos gaming. Diagnóstico gratuito.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Asesoramiento</h3>
+                    <p>Te ayudamos a elegir el juego perfecto según tus gustos y plataforma.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer" id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>GameHub</h3>
+                    <p>Tu tienda local de videojuegos con más de 10 años de experiencia. Ofrecemos los mejores precios y servicio personalizado.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#juegos">Catálogo</a></li>
+                        <li><a href="#ofertas">Ofertas</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#contacto">Ubicación</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contacto</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Calle Principal 456, Local 8</p>
+                        <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> info@gamehub.com</p>
+                        <p><i class="fas fa-clock"></i> Lun-Vie: 10:00 - 20:00</p>
+                        <p><i class="fas fa-clock"></i> Sábados: 10:00 - 18:00</p>
+                        <p><i class="fas fa-clock"></i> Domingos: 11:00 - 15:00</p>
+                    </div>
+                    
+                    <div id="storeStatus" class="store-status">
+                        <!-- Estado se actualizará con JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 GameHub - Tienda de Videojuegos. Todos los derechos reservados.</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">Diseñado con ❤️ para gamers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Función para filtrar juegos por plataforma
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remover clase active de todos los botones
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Agregar clase active al botón clickeado
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const games = document.querySelectorAll('.game-card');
+                
+                games.forEach(game => {
+                    if (filter === 'all' || game.getAttribute('data-category') === filter) {
+                        game.style.display = 'block';
+                    } else {
+                        game.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Función para verificar si la tienda está abierta
+        function checkStoreStatus() {
+            const now = new Date();
+            const day = now.getDay(); // 0 = Domingo, 1 = Lunes, etc.
+            const hour = now.getHours();
+            const minutes = now.getMinutes();
+            
+            let isOpen = false;
+            let nextOpening = '';
+            
+            // Horario de la tienda
+            if (day >= 1 && day <= 5) { // Lunes a Viernes
+                isOpen = hour >= 10 && hour < 20;
+                if (!isOpen) {
+                    if (hour < 10) nextOpening = 'Hoy a las 10:00';
+                    else nextOpening = 'Mañana a las 10:00';
+                }
+            } else if (day === 6) { // Sábado
+                isOpen = hour >= 10 && hour < 18;
+                if (!isOpen) {
+                    if (hour < 10) nextOpening = 'Hoy a las 10:00';
+                    else nextOpening = 'Lunes a las 10:00';
+                }
+            } else if (day === 0) { // Domingo
+                isOpen = hour >= 11 && hour < 15;
+                if (!isOpen) {
+                    if (hour < 11) nextOpening = 'Hoy a las 11:00';
+                    else nextOpening = 'Lunes a las 10:00';
+                }
+            }
+            
+            const statusElement = document.getElementById('storeStatus');
+            if (isOpen) {
+                statusElement.innerHTML = '<i class="fas fa-door-open"></i> <strong>ABIERTO AHORA</strong> - Cerramos a las ' + (day === 6 ? '18:00' : day === 0 ? '15:00' : '20:00');
+                statusElement.className = 'store-status open';
+            } else {
+                statusElement.innerHTML = '<i class="fas fa-door-closed"></i> <strong>CERRADO AHORA</strong> - ' + nextOpening;
+                statusElement.className = 'store-status closed';
+            }
+        }
+        
+        // Actualizar estado de la tienda cada minuto
+        checkStoreStatus();
+        setInterval(checkStoreStatus, 60000);
+        
+        // Navegación suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Botones de reserva
+        document.querySelectorAll('.game-card .btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const gameTitle = this.closest('.game-card').querySelector('h3').textContent;
+                alert(`¡Gracias por tu interés en "${gameTitle}"!\nPara reservar este juego, visítanos en la tienda o llámanos al 555-1234.`);
+            });
+        });
+        
+        // Mostrar año actual en el footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const year = new Date().getFullYear();
+            const yearElement = document.querySelector('.copyright p');
+            if (yearElement && yearElement.textContent.includes('2024')) {
+                yearElement.innerHTML = yearElement.innerHTML.replace('2024', year);
+            }
+        });
+    </script>
+</body>
+</html>
